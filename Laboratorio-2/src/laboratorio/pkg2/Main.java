@@ -58,37 +58,48 @@ public class Main {
         listaAutos.add(hibrido);
         listaAutos.add(clasico);
         listaAutos.add(suv);
+        int opcion;
         
-        System.out.println("############### ELIJA UN VEHICULO #################");
-        System.out.println("####1.Toyota (kms actuales : " + listaAutos.get(0).motor.getKmRecorridos() );
-        System.out.println("####2.Volskwagen (kms actuales : " + listaAutos.get(1).motor.getKmRecorridos() );
-        System.out.println("####3.Honda (kms actuales : " + listaAutos.get(2).motor.getKmRecorridos() );
-        System.out.println("####0.Salir");
-        System.out.print("Opcion: ");
-        int opcion = sc.nextInt();
-        
-        while(opcion < 0 || opcion > 3){
-            System.out.println("ERROR: Opcion invalida");
+        do {
+            System.out.println("############### ELIJA UN VEHICULO #################");
+            System.out.println("####1.Toyota (kms actuales : " + listaAutos.get(0).motor.getKmRecorridos() );
+            System.out.println("####2.Volskwagen (kms actuales : " + listaAutos.get(1).motor.getKmRecorridos() );
+            System.out.println("####3.Honda (kms actuales : " + listaAutos.get(2).motor.getKmRecorridos() );
+            System.out.println("####0.Salir");
             System.out.print("Opcion: ");
             opcion = sc.nextInt();
-        }
         
-        System.out.println("\nIngrese kilometros recorridos para el " +  listaAutos.get(opcion-1).getMarca() + " " + listaAutos.get(opcion-1).getModelo() + "(actuales " + listaAutos.get(opcion-1).motor.getKmRecorridos()+"km): ");       
-        int dato = sc.nextInt();
-  
-        listaAutos.get(opcion-1).avanzar(dato);
-        
-        // Informacion de cada Auto
-        
-        System.out.println("\nInformación de cada Auto:\n");        
-        for (Auto e : listaAutos) {
-            if (e != null) {
-                e.mostrarInfo();
-                System.out.println("----------------------------------------------------------");
+            while(opcion < 0 || opcion > 3){
+                System.out.println("ERROR: Opcion invalida");
+                System.out.print("Opcion: ");
+                opcion = sc.nextInt();
             }
-        }
+            
+            if (opcion != 0) {
+                System.out.println("\nIngrese kilometros recorridos para el " +  listaAutos.get(opcion-1).getMarca() + " " + listaAutos.get(opcion-1).getModelo() + "(actuales " + listaAutos.get(opcion-1).motor.getKmRecorridos()+"km): ");       
+                int dato = sc.nextInt();
+  
+                listaAutos.get(opcion-1).avanzar(dato);
+            
+                System.out.println("----------------------------------------------------------\n");
+            }else{
+                System.out.println("\nSaliendo...");
+            }
+                                    
+            } while (opcion != 0);
+        
+        
+            // Informacion de cada Auto
+        
+            System.out.println("\nInformación de cada Auto:\n");        
+            for (Auto e : listaAutos) {
+                if (e != null) {
+                    e.mostrarInfo();
+                    System.out.println("----------------------------------------------------------");
+                }
+            }
                 
-        sc.close();
+            sc.close();
         }
         
     
